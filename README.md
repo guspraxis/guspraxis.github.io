@@ -1,6 +1,6 @@
 # guspraxis.github.io
 
-Dépôt public de **Guspraxis** (étudiant en BUT GEII, développeur Roblox et projets électronique/robotique).
+Dépôt public de **Guspraxis** (jeux Roblox, électronique et robotique).
 C'est aussi le dépôt GitHub Pages de mon compte : il sert de base pour un futur site perso.
 
 ## Contenu
