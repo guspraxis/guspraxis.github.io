@@ -1,11 +1,3 @@
-"""Coin Flipper : un petit clicker de pile ou face.
-
-On clique sur la pièce, elle est lancée. Face rapporte de l'argent,
-et plusieurs Faces d'affilée forment un combo qui multiplie les gains.
-On dépense l'argent dans des améliorations.
-
-Lancer le jeu : python coin_flipper.py   (Python 3, rien à installer)
-"""
 import json
 import math
 import os
@@ -15,13 +7,12 @@ from tkinter import messagebox, ttk
 
 FICHIER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sauvegarde.json")
 
-# Couleurs
 FOND = "#f4f1ea"
 OR = "#e8b923"
 OR_FONCE = "#a77c0b"
 TEXTE = "#2b2b2b"
 
-# Les améliorations : nom, description, prix de départ, hausse du prix, niveau max
+# nom, description, prix de départ, hausse du prix, niveau max
 AMELIORATIONS = {
     "valeur": ("Valeur de la pièce", "+1 € par Face", 10, 1.5, None),
     "pieces": ("Plus de pièces", "+1 pièce lancée à chaque clic", 60, 2.2, None),
@@ -30,7 +21,7 @@ AMELIORATIONS = {
     "auto": ("Lanceur automatique", "+1 lancer gratuit par seconde", 200, 1.8, None),
 }
 
-NB_IMAGES = 24  # nombre d'images de l'animation du lancer
+NB_IMAGES = 24
 
 
 def etat_initial():
@@ -43,10 +34,8 @@ def etat_initial():
 
 
 etat = etat_initial()
-occupe = {"lancer": False}  # True pendant que la pièce tourne
+occupe = {"lancer": False}  # vrai pendant que la pièce tourne
 
-
-# ---------------------------------------------------------------- calculs
 
 def prix(cle):
     _, _, base, hausse, _ = AMELIORATIONS[cle]
@@ -62,7 +51,6 @@ def bonus_combo():
 
 
 def valeur_face():
-    """Argent gagné pour une Face, sans le combo."""
     return (1 + etat["niveaux"]["valeur"]) * (1 + etat["niveaux"]["pieces"])
 
 
@@ -70,14 +58,12 @@ def multiplicateur():
     return 1 + etat["combo"] * bonus_combo()
 
 
-# ---------------------------------------------------------------- sauvegarde
-
 def sauvegarder():
     try:
         with open(FICHIER, "w") as f:
             json.dump(etat, f)
     except OSError:
-        pass  # pas grave si on ne peut pas sauvegarder
+        pass
 
 
 def charger():
@@ -89,10 +75,8 @@ def charger():
         for cle in AMELIORATIONS:
             etat["niveaux"][cle] = sauvegarde["niveaux"].get(cle, 0)
     except (OSError, ValueError, KeyError):
-        pass  # pas de sauvegarde valide : on commence une nouvelle partie
+        pass
 
-
-# ---------------------------------------------------------------- fenêtre
 
 fenetre = tk.Tk()
 fenetre.title("Coin Flipper")
@@ -126,16 +110,12 @@ tk.Label(droite, text="Améliorations", bg=FOND, fg=TEXTE,
 boutons = {}
 
 
-# ---------------------------------------------------------------- dessin
-
 def dessiner_piece(echelle, texte, hauteur=0):
-    """Dessine la pièce. echelle = 1 : de face, proche de 0 : vue de côté."""
+    # echelle : 1 = de face, proche de 0 = de côté
     canvas.delete("all")
     cx, cy, r = 180, 165 - hauteur, 95
-    # l'ombre rétrécit quand la pièce monte
     ombre = 70 * (1 - hauteur / 150)
     canvas.create_oval(cx - ombre, 275, cx + ombre, 291, fill="#d8d2c2", outline="")
-    # la pièce
     largeur = max(r * echelle, 3)
     canvas.create_oval(cx - largeur, cy - r, cx + largeur, cy + r,
                        fill=OR, outline=OR_FONCE, width=6)
@@ -148,7 +128,6 @@ def dessiner_piece(echelle, texte, hauteur=0):
 
 
 def rafraichir():
-    """Met à jour les textes et les boutons."""
     titre_argent.config(text=f"{etat['argent']} €")
     titre_stats.config(text=f"{etat['lancers']} lancers  |  "
                             f"combo : {etat['combo']}  (x{multiplicateur():.1f})")
@@ -162,10 +141,7 @@ def rafraichir():
                           state="normal" if etat["argent"] >= prix(cle) else "disabled")
 
 
-# ---------------------------------------------------------------- jeu
-
 def lancer(event=None):
-    """Lance la pièce (clic sur la pièce ou touche espace)."""
     if occupe["lancer"]:
         return
     occupe["lancer"] = True
@@ -174,7 +150,6 @@ def lancer(event=None):
 
 
 def animer(i, resultat):
-    """Anime la pièce : 2 tours pour Face, 2 tours et demi pour Pile."""
     if i > NB_IMAGES:
         dessiner_piece(1, resultat)
         appliquer(resultat)
@@ -187,7 +162,6 @@ def animer(i, resultat):
 
 
 def appliquer(resultat):
-    """Donne l'argent une fois que la pièce est retombée."""
     etat["lancers"] += 1
     pieces = 1 + etat["niveaux"]["pieces"]
     if resultat == "FACE":
@@ -213,7 +187,6 @@ def acheter(cle):
 
 
 def lancers_auto():
-    """Chaque seconde, le lanceur automatique rapporte de l'argent."""
     niveau = etat["niveaux"]["auto"]
     if niveau > 0:
         etat["argent"] += niveau * valeur_face()
@@ -233,8 +206,6 @@ def quitter():
     sauvegarder()
     fenetre.destroy()
 
-
-# ---------------------------------------------------------------- démarrage
 
 for cle in AMELIORATIONS:
     boutons[cle] = ttk.Button(droite, width=34, command=lambda c=cle: acheter(c))
