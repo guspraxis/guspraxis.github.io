@@ -1,16 +1,21 @@
-# Crypto Miner
+# Coin Flipper
 
-Un petit jeu de clicker dans le navigateur, fait en HTML, CSS et JavaScript, sans bibliothèque.
+Un petit clicker de pile ou face en Python, avec Tkinter (déjà inclus dans Python, rien à installer).
 
-On clique sur la pièce pour gagner des coins, puis on les dépense pour acheter de meilleurs clics et des mineurs qui travaillent tout seuls. La partie est sauvegardée dans le navigateur.
+On clique sur la pièce pour la lancer : **Face** rapporte de l'argent, et plusieurs Faces d'affilée forment un **combo** qui multiplie les gains. **Pile** ne rapporte presque rien et casse le combo. Avec l'argent, on achète des améliorations :
+
+- **Valeur de la pièce** : chaque Face rapporte plus
+- **Plus de pièces** : on lance plusieurs pièces à chaque clic
+- **Pièce truquée** : plus de chances de tomber sur Face
+- **Bonus de combo** : chaque Face d'affilée compte davantage
+- **Lanceur automatique** : des lancers gratuits chaque seconde
+
+La partie est sauvegardée dans `sauvegarde.json` à chaque achat et à la fermeture.
 
 ## Lancer le jeu
 
-Ouvrir `index.html` dans un navigateur.
-Sur GitHub Pages : https://guspraxis.github.io
+```
+python coin_flipper.py
+```
 
-## Fichiers
-
-- `index.html` : la page
-- `style.css` : l'apparence
-- `script.js` : le jeu (clics, boutique, sauvegarde)
+Clic sur la pièce ou touche espace pour lancer.
