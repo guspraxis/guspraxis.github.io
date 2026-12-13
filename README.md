@@ -1,26 +1,16 @@
-# guspraxis.github.io
+# Crypto Miner
 
-Dépôt public de **Guspraxis** (jeux Roblox, électronique et robotique).
-C'est aussi le dépôt GitHub Pages de mon compte : il sert de base pour un futur site perso.
+Un petit jeu de clicker dans le navigateur, fait en HTML, CSS et JavaScript, sans bibliothèque.
 
-## Contenu
+On clique sur la pièce pour gagner des coins, puis on les dépense pour acheter de meilleurs clics et des mineurs qui travaillent tout seuls. La partie est sauvegardée dans le navigateur.
 
-| Dossier | Description |
-|---|---|
-| [`robot-suiveur-ligne/`](robot-suiveur-ligne/robot-suiveur-ligne.ino) | Code Arduino (carte de type ESP32) d'un robot suiveur de ligne pour une course |
+## Lancer le jeu
 
-## Robot suiveur de ligne
+Ouvrir `index.html` dans un navigateur.
+Sur GitHub Pages : https://guspraxis.github.io
 
-Programme sous forme de machine à états, avec 4 capteurs de ligne sous le robot, un jack de départ et un fin de course.
+## Fichiers
 
-- **Départ** : le robot attend le retrait du jack et mesure le blanc pour régler son seuil.
-- **Suivi de ligne** : correction proportionnelle entre les deux capteurs du milieu (`KP`).
-- **Ligne perdue** : il tourne du côté où elle se trouvait en dernier.
-- **Marqueurs et intersections** : les deux capteurs extérieurs détectent un marqueur, ralentissent, puis prennent le virage à gauche du raccourci.
-- **Arrivée** : arrêt au fin de course ; remise en attente en remettant le jack.
-
-Réglages principaux en haut du fichier : broches, vitesse de base `V`, vitesse réduite `VR`, gain `KP`.
-
-## Statut
-
-Projet personnel en cours, le code évolue au fil des essais.
+- `index.html` : la page
+- `style.css` : l'apparence
+- `script.js` : le jeu (clics, boutique, sauvegarde)
