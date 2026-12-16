@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Politique de confidentialité · Brique Pulse</title>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <span class="mark" aria-hidden="true"></span>
+  <a class="home" href="./">Brique Pulse</a>
+  <nav>
+    <a href="./">Accueil</a>
+    <a href="confidentialite.html" aria-current="page">Confidentialité</a>
+    <a href="conditions.html">Conditions</a>
+  </nav>
+</header>
+<main>
+  <h1>Politique de confidentialité</h1>
+  <p class="updated">Dernière mise à jour : 16 décembre 2026</p>
+
+  <p>Brique Pulse est une application Windows qui affiche les statistiques des expériences Roblox que tu choisis. Elle fonctionne entièrement sur ton ordinateur. <strong>Brique Pulse n’a pas de serveur</strong> : l’éditeur ne reçoit, ne stocke et ne vend aucune donnée te concernant ou concernant tes joueurs.</p>
+
+  <h2>Ce que Brique Pulse lit chez Roblox</h2>
+  <p>Quand tu cliques sur Connecter, Roblox te demande l’autorisation <em>universe.analytics:read</em>. Elle permet seulement de lire les statistiques agrégées des expériences que tu as sélectionnées sur l’écran Roblox. Brique Pulse ne peut ni modifier tes jeux, ni lire tes messages, ni accéder à ton mot de passe, ni dépenser de Robux. Tu peux retirer cette autorisation à tout moment dans les paramètres de ton compte Roblox, rubrique des applications autorisées, ou avec le bouton « Se déconnecter de Roblox sur ce PC » de l’application.</p>
+  <p>Les statistiques sont agrégées par Roblox : nombres de joueurs, durées, revenus, événements. Elles ne contiennent pas de noms de joueurs.</p>
+
+  <h2>Ce qui reste sur ton ordinateur</h2>
+  <table>
+    <tr><th>Donnée</th><th>Où</th><th>Protection</th></tr>
+    <tr><td>Jetons de connexion Roblox</td><td>Ton profil Windows</td><td>Chiffrés avec la protection des données Windows (DPAPI), lisibles uniquement par ta session</td></tr>
+    <tr><td>Historique des mesures, objectifs, tableaux de bord, réglages</td><td>Base locale dans ton dossier LocalAppData</td><td>Contenu chiffré avec DPAPI</td></tr>
+    <tr><td>Exports CSV et rapports HTML</td><td>Le dossier que tu choisis</td><td>Créés seulement quand tu le demandes ou quand tu actives le rapport automatique</td></tr>
+  </table>
+  <p>Désinstaller Brique Pulse depuis les paramètres Windows supprime le programme. Tu peux supprimer tes données en effaçant le dossier BriquePulse de LocalAppData.</p>
+
+  <h2>Connexions sortantes</h2>
+  <p>L’application se connecte uniquement aux services suivants :</p>
+  <table>
+    <tr><th>Service</th><th>Pourquoi</th></tr>
+    <tr><td>apis.roblox.com, games.roblox.com, users.roblox.com, groups.roblox.com, thumbnails.roblox.com</td><td>Connexion, liste de tes jeux, statistiques et images des jeux</td></tr>
+    <tr><td>api.github.com, github.com</td><td>Vérifier et télécharger les mises à jour de Brique Pulse</td></tr>
+    <tr><td>www.ecb.europa.eu</td><td>Taux de change euro / dollar publié par la Banque centrale européenne, pour afficher une valeur en euros</td></tr>
+    <tr><td>discord.com, seulement si tu ajoutes un webhook</td><td>Envoyer les alertes et résumés que tu as activés dans ton salon Discord</td></tr>
+  </table>
+  <p>Aucune de ces requêtes ne contient d’identifiant publicitaire ni de mesure d’audience de l’application elle-même.</p>
+
+  <h2>Fonctions facultatives qui partagent des données</h2>
+  <h3>Bilan IA avec Codex</h3>
+  <p>Si tu l’actives, Brique Pulse transmet un résumé des statistiques de ton jeu à Codex, l’outil d’OpenAI installé sur ton PC avec ton propre compte. Ce résumé est alors traité par OpenAI selon ses propres règles. Rien n’est envoyé tant que tu n’as pas activé cette fonction.</p>
+  <h3>Serveur MCP</h3>
+  <p>Si tu autorises le partage d’un jeu, l’assistant que tu configures sur ton PC peut lire ses statistiques. Les données sont alors traitées par cet assistant selon ses propres règles.</p>
+  <h3>Webhook Discord</h3>
+  <p>Les messages envoyés contiennent des chiffres agrégés sur ton jeu, jamais tes jetons Roblox.</p>
+
+  <h2>Plugin Roblox Studio et module de jeu</h2>
+  <p>Le module que tu ajoutes à ton jeu envoie des événements agrégés à Roblox par AnalyticsService, le service officiel d’analyse de Roblox. Il n’envoie rien à Brique Pulse ni à un autre service. Les données de tes joueurs restent soumises aux règles de Roblox. Si ton jeu vise des joueurs de moins de 13 ans, tu restes responsable de respecter les règles de Roblox sur ces joueurs.</p>
+
+  <h2>Tes droits</h2>
+  <p>Comme l’éditeur ne détient aucune donnée personnelle te concernant, il n’a rien à te transmettre, corriger ou effacer. Pour les données gérées par Roblox, OpenAI ou Discord, adresse-toi à ces services. Pour toute question, ouvre une demande sur <a href="https://github.com/guspraxis/BriquePulse/issues">la page du projet sur GitHub</a>.</p>
+
+  <h2>Changements</h2>
+  <p>Si cette politique change, la date en haut de la page change aussi. Les changements importants sont indiqués dans les notes de version.</p>
+
+  <section class="en" lang="en">
+    <h2>Summary in English</h2>
+    <p>Brique Pulse is a Windows desktop app with no backend server. It requests the Roblox OAuth scope <em>universe.analytics:read</em> to read aggregated analytics of the experiences the user selects. Tokens and local history are stored on the user’s computer, encrypted with Windows DPAPI. The developer receives no user data. The app connects only to Roblox APIs, GitHub (updates), the European Central Bank (exchange rate) and, if the user adds a webhook, Discord. Optional AI and MCP features send aggregated statistics to tools the user installs and controls. Users can revoke access at any time from their Roblox account settings or with the Disconnect button. Contact: <a href="https://github.com/guspraxis/BriquePulse/issues">GitHub issues</a>.</p>
+  </section>
+</main>
+<footer>
+  <a href="./">Brique Pulse</a> · <a href="conditions.html">Conditions d’utilisation</a> · <a href="https://github.com/guspraxis/BriquePulse/issues">Contact</a>
+</footer>
+</body>
+</html>
